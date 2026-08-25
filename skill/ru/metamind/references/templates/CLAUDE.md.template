@@ -1,0 +1,80 @@
+# Шаблон: CLAUDE.md в корне проекта
+
+Язык — английский: файл читает агент. Имена, пути, команды и версии не переводятся.
+
+Заполнять **только проверенными данными**. Для неизвестного писать `UNKNOWN — not yet established`, для неприменимого — `N/A for this project type`. Не заполнять правдоподобным текстом.
+
+Держать компактным: этот файл грузится в каждую сессию внутри проекта. Подробности — в `docs/`.
+
+---
+
+```markdown
+# <Project name>
+
+<One or two sentences: what this project is and who it is for.>
+
+## Stack
+
+- Language / runtime: <exact version, taken from a project file>
+- Engine / framework: <exact version>
+- Build tool: <name and version>
+- Package manager: <name>
+
+Versions must come from real files (package.json, manifest.json, *.csproj,
+ProjectVersion.txt, lock files), never from memory.
+
+## Layout
+
+```
+<top-level directories with one line each on what lives there>
+```
+
+## Commands
+
+- Build: `<command>`
+- Run locally: `<command>`
+- Test: `<command>`
+- Lint / format: `<command>`
+
+Only commands that were actually verified. If a command is untested, mark it.
+
+## Conventions
+
+- <naming, file placement, formatting rules that actually apply here>
+- <commit message format, if the project has one>
+
+## Constraints
+
+- <what must NOT be done in this project and why>
+- <performance, platform, or compatibility limits>
+
+## Notes for the agent
+
+- <anything that repeatedly caused mistakes here>
+- <parts of the codebase that are generated and must not be edited by hand>
+```
+
+---
+
+## Профильные подсказки
+
+### Unity
+
+- Версия движка — из `ProjectSettings/ProjectVersion.txt`, не из памяти
+- Отметить, что `Library/`, `Temp/`, `obj/` не редактируются и не коммитятся
+- Указать целевые платформы, если известны
+- Отметить, где лежат сцены и какая является стартовой
+
+### Garry's Mod
+
+- Указать геймод (Sandbox, DarkRP, TTT, кастом) — от него зависит почти всё
+- Развести серверную и клиентскую стороны: что в `lua/autorun/server/`, что в `lua/autorun/client/`
+- Отметить, что хуки требуют уникальных идентификаторов с префиксом аддона
+- Указать структуру аддона и как он попадает на сервер
+
+### Веб
+
+- Точные версии из `package.json` и lock-файла
+- Указать, где точка входа и как собирается прод
+- Отметить, есть ли строгий CSP и какие ограничения он накладывает
+- Указать, какие ресурсы обязаны быть локальными

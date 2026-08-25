@@ -1,0 +1,80 @@
+# Template: CLAUDE.md in the project root
+
+This file is read by the agent. Names, paths, commands and versions are never translated.
+
+Fill it in **with verified data only**. For anything unknown write `UNKNOWN — not yet established`, for anything inapplicable `N/A for this project type`. Do not fill it with plausible text.
+
+Keep it compact: this file is loaded into every session inside the project. Details belong in `docs/`.
+
+---
+
+```markdown
+# <Project name>
+
+<One or two sentences: what this project is and who it is for.>
+
+## Stack
+
+- Language / runtime: <exact version, taken from a project file>
+- Engine / framework: <exact version>
+- Build tool: <name and version>
+- Package manager: <name>
+
+Versions must come from real files (package.json, manifest.json, *.csproj,
+ProjectVersion.txt, lock files), never from memory.
+
+## Layout
+
+```
+<top-level directories with one line each on what lives there>
+```
+
+## Commands
+
+- Build: `<command>`
+- Run locally: `<command>`
+- Test: `<command>`
+- Lint / format: `<command>`
+
+Only commands that were actually verified. If a command is untested, mark it.
+
+## Conventions
+
+- <naming, file placement, formatting rules that actually apply here>
+- <commit message format, if the project has one>
+
+## Constraints
+
+- <what must NOT be done in this project and why>
+- <performance, platform, or compatibility limits>
+
+## Notes for the agent
+
+- <anything that repeatedly caused mistakes here>
+- <parts of the codebase that are generated and must not be edited by hand>
+```
+
+---
+
+## Profile notes
+
+### Unity
+
+- The engine version comes from `ProjectSettings/ProjectVersion.txt`, not from memory
+- Note that `Library/`, `Temp/` and `obj/` are neither edited nor committed
+- State the target platforms if they are known
+- Note where the scenes live and which one is the entry scene
+
+### Garry's Mod
+
+- State the gamemode (Sandbox, DarkRP, TTT, custom) — almost everything depends on it
+- Separate the server and client sides: what belongs in `lua/autorun/server/`, what in `lua/autorun/client/`
+- Note that hooks need unique identifiers prefixed with the addon name
+- Describe the addon layout and how it reaches the server
+
+### Web
+
+- Exact versions from `package.json` and the lock file
+- State where the entry point is and how the production build is produced
+- Note whether a strict CSP is in force and what it restricts
+- State which assets are required to be local

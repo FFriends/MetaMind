@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo MetaMind active. Before sending, check: task understood, claims verified by reading or testing and not assumed, uncertainty stated, nothing claimed done that was not checked, no flattery or filler or repetition. Never add Co-Authored-By or any AI-attribution line to commits. Never invent numbers, quotes, sources, or results.",
+            "timeout": 5,
+            "statusMessage": "MetaMind"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+# Template: docs/TECHNICAL.md
+
+This file is read by people, so its language is the project owner's choice. API, file, technology, command and version names are never translated.
+
+It answers the question **"how do I build this, run it and not break it"**. Why it is built this way belongs in `ARCHITECTURE.md`.
+
+**Every version is taken from the project's files, never from memory.** Unknowns are marked "not established", inapplicable items "not applicable".
+
+---
+
+```markdown
+# Technical documentation for <project name>
+
+Updated: <date as YYYY-MM-DD>
+
+## Stack and versions
+
+| Component | Version | Read from |
+|---|---|---|
+| <language / runtime> | | <the file it was read from> |
+| <engine / framework> | | |
+| <build tool> | | |
+
+The "read from" column is mandatory: it is what makes the entry re-checkable.
+
+## Dependencies
+
+| Dependency | Version | What it is for | Can it be dropped |
+|---|---|---|---|
+| | | | |
+
+A dependency with no answer to "what it is for" is a candidate for removal.
+
+## Environment
+
+- Required tool versions: <exactly>
+- Environment variables: <names and purpose; secret values are NOT recorded>
+- External services and access: <which are needed and what for>
+
+## Build
+
+```
+<commands, step by step>
+```
+
+What should come out: <artifacts and where they appear>
+
+## Run
+
+```
+<commands, step by step>
+```
+
+How to tell it started correctly: <a checkable sign>
+
+## Tests
+
+```
+<commands>
+```
+
+What is covered and what is not: <honestly>
+
+## Deploy
+
+<The procedure. If there is no deploy yet, say so.>
+
+## Contracts and formats
+
+<Data structures, file formats, schemas, public interfaces.
+For each: where it is defined, who uses it, what breaks when it changes.>
+
+## Common problems
+
+| Symptom | Cause | What to do |
+|---|---|---|
+| | | |
+
+Filled in as they accumulate. Every entry is a problem actually encountered,
+not a hypothetical one.
+
+## What is NOT described here
+
+<List the undocumented areas explicitly.>
+```
+
+---
+
+## Profile notes
+
+### Unity
+
+- The engine version comes from `ProjectSettings/ProjectVersion.txt`
+- Package versions come from `Packages/manifest.json`
+- Note the target platforms and the build settings for each
+- State which directories are generated and must stay out of the repository: `Library/`, `Temp/`, `obj/`, `Logs/`
+- Note the editor version requirement: a project opened in a different version can change silently
+
+### Garry's Mod
+
+- State the gamemode version and where it came from
+- Describe the addon layout and how it is delivered to the server
+- Note the server requirements: config, start-up parameters, Workshop collection
+- List dependencies on other addons with exact names
+- Note which console commands are used for diagnostics
+
+### Web
+
+- Exact versions from `package.json` **and** the lock file — they can diverge
+- State the target browsers
+- Note the CSP requirements and which directives are needed
+- List the assets that are required to be local, and why
+- State the performance budgets if any are set
