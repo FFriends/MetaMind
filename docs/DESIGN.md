@@ -8,7 +8,7 @@ Why MetaMind is built the way it is, and where its limits are.
 
 Two things under one roof:
 
-1. **A standing set of working rules** — thirteen points, expanded, each with its reasoning.
+1. **A standing set of working rules** — thirteen points from the original request plus two added later (simplicity and surgical edits, after an idea from the andrej-karpathy-skills set by forrestchang, MIT; the text is our own), expanded, each with its reasoning.
 2. **A procedure for keeping project documentation** — `CLAUDE.md` in the root, `docs/ARCHITECTURE.md`, `docs/TECHNICAL.md`.
 
 ## Why three parts and not one skill
