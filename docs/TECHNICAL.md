@@ -2,7 +2,7 @@
 
 # Technical reference
 
-## Release 1.0.0 contents
+## Release 1.0.1 contents
 
 Each of `skill/en/metamind` and `skill/ru/metamind` contains 13 files.
 

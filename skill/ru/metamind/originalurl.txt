@@ -1,8 +1,9 @@
-MetaMind 1.0.0
+MetaMind 1.0.1
 [project] https://github.com/FFriends/MetaMind
-Основа нашей переработки — ff16e08df84cdce4440319925f432b1a30feb3eb
+Основа выпуска — 9656a69b711e1869a326e720a344f4e8bb70d85d (1.0.0)
 Пакеты — skill/ru/metamind и skill/en/metamind. Языковые версии меняются вместе.
-Этот коммит относится к исходному проекту до переработки. Номер выпуска указан выше.
+За основу переноса в Codex взят коммит ff16e08df84cdce4440319925f432b1a30feb3eb.
+В 1.0.1 уточнена проверка пояснений к правкам. Версии внешних источников не менялись.
 
 1. Humanizer
 [idea] https://github.com/blader/humanizer

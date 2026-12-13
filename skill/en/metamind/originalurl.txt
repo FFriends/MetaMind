@@ -1,8 +1,9 @@
-MetaMind 1.0.0
+MetaMind 1.0.1
 [project] https://github.com/FFriends/MetaMind
-Base for this revision — ff16e08df84cdce4440319925f432b1a30feb3eb
+Base for this release — 9656a69b711e1869a326e720a344f4e8bb70d85d (1.0.0)
 Packages — skill/ru/metamind and skill/en/metamind. Update both languages together.
-The base commit predates this revision. The release version appears above.
+The original Codex adaptation started from ff16e08df84cdce4440319925f432b1a30feb3eb.
+Version 1.0.1 clarifies how to check edit explanations. External source revisions are unchanged.
 
 1. Humanizer
 [idea] https://github.com/blader/humanizer

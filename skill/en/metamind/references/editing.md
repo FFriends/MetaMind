@@ -8,7 +8,7 @@ This guide is part of MetaMind. Work in the current conversation. Use the brief,
 |---|---|
 | Review, assess, flag issues | Specific passages, consequences and questions. Leave the source untouched. |
 | Rewrite, shorten, draft | The finished text in the requested format. Keep effective passages intact. |
-| Show changes | One revised version and a short explanation of consequential edits. |
+| Show changes | Give the final text and briefly explain material edits. Check each explanation against the draft and the final wording. For a move, identify the phrase and what it moved past. If the text is unchanged, say so. |
 | Edit a file | Read the current version, change the requested passages and inspect the diff. A path alone does not request an edit. |
 
 ## Protect the meaning
