@@ -1,90 +1,33 @@
-# Template: docs/ARCHITECTURE.md
+# Architecture template
 
-This file is read by people, so its language is the project owner's choice. API, file, technology and command names are never translated.
-
-It answers the question **"how is this built and why this way"**. How to build and run it belongs in `TECHNICAL.md`.
-
-Sections with no data are marked "not established"; inapplicable ones "not applicable to this project type", with a one-line explanation.
-
----
+Check existing diagrams and decision records first. Keep their language and structure. Pick sections for the [project profile](../project-detection.md). Write for someone about to change the system.
 
 ```markdown
-# Architecture of <project name>
+# Project architecture
 
-Updated: <date as YYYY-MM-DD>
+## Purpose and boundaries
 
-## Purpose
+Who uses the system, what do they do and where does the project’s responsibility end?
 
-<What the system does and for whom. Two or three sentences, no marketing.>
+## Components
 
-## Parts
+| Component | Project path | Responsibility | Dependencies |
+|---|---|---|---|
+| Name | Verified path | Observable behavior | Direction of the dependency |
 
-<What it is made of. One part — one paragraph: what it is, what it is
-responsible for, where it lives in the repository.>
+## Data flow
 
-| Part | Location | Responsibility |
-|---|---|---|
-| | | |
+Trace one real scenario from input to outcome.
+Identify storage, permission boundaries, external calls and failure behavior.
 
-## Connections
+## Decisions
 
-<How the parts talk to each other: calls, events, shared data, network.
-What depends on what, and in which direction.>
+For each meaningful choice, state its date, constraint, alternatives, decision, rationale
+and cost. Link to an existing decision record when available.
 
-## Data flows
+## Open questions
 
-<Where data comes from, where it is stored, where it goes. For each flow:
-source, transformation, sink.>
-
-## Boundaries
-
-<What is inside the system and what is outside. Which external systems are
-involved and what happens when they are unavailable.>
-
-## Decisions taken
-
-<One block per decision. Only the ones where there was a choice.>
-
-### <The decision in one line>
-
-- **Context:** what forced the choice
-- **Options:** which ones were considered
-- **Chosen:** what and why
-- **Price:** what it cost
-- **Date:** YYYY-MM-DD
-
-## Known limitations
-
-<What the system deliberately cannot do, and why. What works but works badly.
-Where a temporary compromise sits and under what conditions it should be lifted.>
-
-## What is NOT described here
-
-<List the areas that are not documented yet, so that a missing section
-is not read as "this does not exist".>
+Describe the limits of the review and the evidence still needed.
 ```
 
----
-
-## Profile notes
-
-### Unity
-
-- Separate game logic, presentation, data and input
-- Describe the scenes and the transitions between them
-- Note where `ScriptableObject` is used as a data store
-- State what happens over the network if the project is multiplayer
-
-### Garry's Mod
-
-- **Always separate the server and client sides** — this is the main source of errors
-- Describe which hooks are used and in what order they fire
-- Note the interaction with the gamemode: where behaviour is overridden, where it is extended
-- State the dependency on other addons and what breaks without them
-
-### Web
-
-- Describe the page and route structure
-- Note what is rendered on the server and what on the client
-- State which data arrives from outside and what happens when the source is unavailable
-- Note the CSP restrictions and how they shape the architecture
+Check diagrams and conclusions against the code. An area you could not inspect may still exist.

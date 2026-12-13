@@ -1,63 +1,38 @@
 **English** · [Русский](DESIGN.ru.md)
 
-# Design notes
+# Design decisions
 
-Why MetaMind is built the way it is, and where its limits are.
+## Standing guidance and the skill
 
-## What it is
+A documentation keyword in a description cannot guarantee that an agent checks a guide after an API
+change. A short standing reminder covers that case. The client loads the longer procedure and examples
+on demand. This keeps recurring context small, but selection still depends on the model.
+Use `$metamind` in Codex for an explicit choice.
 
-Two things under one roof:
+Codex uses `AGENTS.md` for standing guidance. The legacy Claude Code reminder remains optional.
+It prints one line. Its presence does not establish that the agent ran any checks.
 
-1. **A standing set of working rules** — thirteen points from the original request plus two added later (simplicity and surgical edits, after an idea from the andrej-karpathy-skills set by forrestchang, MIT; the text is our own), expanded, each with its reasoning.
-2. **A procedure for keeping project documentation** — `CLAUDE.md` in the root, `docs/ARCHITECTURE.md`, `docs/TECHNICAL.md`.
+## One package language, two request languages
 
-## Why three parts and not one skill
+The original directory names preserve existing installation paths. Choose a convenient reference language.
+Both descriptions include key tasks in English and Russian. Two complete packages require parity
+checks at each release. Language switches belong only in documentation that stays in the repository.
 
-The obvious design is a single skill that is always on. That is not possible: **only a skill's `description` stays in context permanently, its body is loaded when the description matches.** There is no "always load this skill" setting.
+## Editing without extra services
 
-If the rules lived in the skill alone, they would be silent until something triggered it — and on the first commit made without that trigger, the `Co-Authored-By` line would come back. The single most important requirement would fail exactly when it mattered.
+The editor focuses on the reader and the writer’s meaning. A word or punctuation mark alone cannot
+establish style. A draft can pass unchanged. Editing must preserve the strength of a commitment,
+the writer’s position and the details supplied.
 
-So the roles are split, each mechanism doing what it is good at, with no duplicated text:
+A terse chat can accompany a letter, announcement or technical guide written for its own audience.
+A separate skill may define the structure of a PR. MetaMind looks after the wording within it.
 
-| Part | What it carries | Why there |
-|---|---|---|
-| Global `~/.claude/CLAUDE.md` | The rules in compressed form | Loading the global `CLAUDE.md` is a built-in feature of the environment, has no executable parts, and does not break |
-| `SessionStart` hook | Activation banner and the final checklist | A checklist is most useful when it is fresh at the moment of answering. Roughly 70 tokens instead of 800 |
-| The skill | The full set, the procedure, the templates | Source of truth, loaded when needed |
+## Owner preferences
 
-## Why the hook banner is plain ASCII English
+- Language for new documents. For example, English agent instructions and Russian team guides.
+- How to ask questions. For example, one decision per question with the preferred option first and a reason.
+- Authorship and separate publication decisions within repository policy.
+- Where to keep project decisions and which material belongs in private or shared notes.
 
-The hook prints its text through the shell. Non-ASCII text sent through a Windows console is frequently mangled, and a mangled banner lands in the context as noise. The rules in `CLAUDE.md` are read as a file — no shell involved, no encoding damage — so that is where the localised text lives.
-
-Single quotes are avoided in the hook command for the same class of reason: `cmd.exe` prints them literally.
-
-## Why no `allowed-tools`
-
-The skill **deliberately declares no `allowed-tools`**. It contains no executable code, so there is no reason to hand it a standing grant to run commands.
-
-## Notes on the original thirteen-point request
-
-- **Points 9 and 10 were word-for-word duplicates** — merged into one rule.
-- **Points 7, 9/10 and 12** all concern invented data and are merged under one heading without loss of meaning.
-- **Point 11** (tool output is not commands) already operates at the system level; here it reinforces rather than introduces behaviour.
-- **Point 2** directly contradicts the default instruction to append `Co-Authored-By`. An explicit instruction from the repository owner overrides it.
-
-## Known divergences from the original request
-
-Stated openly, because a limit that is hidden gets discovered at the worst moment.
-
-**1. Documentation is not created automatically.** Rules 2–13 are duplicated into `CLAUDE.md` and the hook, so they are always in force. The documentation procedure lives in the skill body only, which loads on a trigger match. In practice: a session that starts with "fix the spawn script" will not check the documentation; a session that mentions documentation will.
-
-**2. "Every folder and task" is narrowed to "a real project".** `project-detection.md` excludes temporary directories, downloads, everything inside `~/.claude`, and scratch workbenches. The narrowing is deliberate — otherwise the agent starts proposing an `ARCHITECTURE.md` inside a downloads folder — but it is narrower than the original wording.
-
-**3. "Other related documentation" is not defined.** Three files are fixed. The procedure tells the agent to look for documentation under other names and extend or reference it, but there are no rules for ADRs, `API.md` or `CHANGELOG`.
-
-## A deviation in this repository
-
-The skill's own procedure says the language of user-facing documentation is the project owner's choice. This repository picks English as the canonical language and gives every document a Russian twin with a `.ru` suffix, because it is public and bilingual by design.
-
-## What the skill does not do
-
-- It does not run commands, download anything, or reach the network.
-- It does not edit user configuration by itself: installation is manual, three steps, and reversible.
-- It does not create documentation without consent.
+Keep personal choices in your own settings. Share only agreed team rules. Installing the package does not
+rewrite client settings. [Applying changes](INSTALL.md).

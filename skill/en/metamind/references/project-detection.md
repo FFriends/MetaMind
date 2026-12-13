@@ -1,63 +1,26 @@
-# What counts as a project
+# Find the project
 
-Documentation is only offered in real projects. The point of the rule is to stay out of temporary and service directories.
+Start with the subject of the request. Editing a letter or a specific paragraph does not call for a repository survey.
 
----
+## Set boundaries
 
-## Signs of a project
+1. Identify the directory of the affected source. In Git use a permitted read operation such as `git -C "<folder>" rev-parse --show-toplevel`. A worktree or submodule can have a `.git` file. Use the working tree and stay out of internal Git storage.
+2. If Git is unavailable, look upward within authorized boundaries for a coherent group of sources and manifests. One empty manifest, standalone script or README is insufficient. In a workspace containing separate repositories, check each affected one. The common parent does not become a project.
+3. In a monorepo consider root and nearest package guidance. Document shared decisions where the contract lives and local details in the package. Check the scope of nested instructions. Clarify the target when more than one project is plausible.
+4. Avoid unsolicited documentation in downloads, temporary folders, home and drive roots, quarantine, client state and installed skills. Skip generated directories, caches, vendored code and audit workbenches. Distinguish a skill’s source repository from its installed copy. A direct request to inspect a particular file remains in scope.
 
-**One** of the blocks below is enough.
+## Profiles
 
-### A git repository
+Choose from observed code and purpose. Combine profiles when relevant, for example a Python MCP server.
 
-A `.git` directory in the current folder or above it in the tree. The most reliable sign.
+| Project | Evidence | What to check |
+|---|---|---|
+| Unity | `Assets`, `ProjectSettings/ProjectVersion.txt`, `Packages/manifest.json` and lock file | Startup scene, assemblies, targets, generated `Library` and `Temp` |
+| Garry’s Mod | `lua`, `gamemodes`, `addons`, `addon.json` | Client, server and shared code, handler order, Workshop dependencies |
+| Web | Page sources, routes, build configuration, manifest and lock file | Execution location, external data, CSP, supported browsers |
+| Codex skill | `SKILL.md`, local links, invocation examples and optional `agents/openai.yaml` | Explicit and automatic selection, adjacent skills and install scope |
+| MCP | Tool declarations, schemas, transport and client setup | Read and write permissions, side effects, server startup, variable names with values omitted |
+| Plugin | Manifest, registration, entry points and supported hosts | Permissions, activation, lifecycle and deactivation |
+| Python or Node.js utility | `pyproject.toml`, `package.json`, locks, CLI source and tests | Runtime and declared range, arguments, exit codes, files and working directory |
 
-Exception: a repository that is a workbench or a sandbox (see the exclusion list below).
-
-### Codebase markers
-
-| Profile | Markers |
-|---|---|
-| **Unity** | `Assets/`, `ProjectSettings/`, `Packages/manifest.json`, `*.csproj`, `*.sln` |
-| **Garry's Mod** | `lua/`, `gamemodes/`, `addons/`, `garrysmod/`, an `addon.json` file |
-| **Web** | `package.json`, `index.html`, `src/`, `vite.config.*`, `next.config.*`, `tsconfig.json` |
-| **General** | `README.md` next to sources, `Makefile`, `docker-compose.yml`, `pyproject.toml`, `go.mod`, `Cargo.toml` |
-
-A single `*.lua` or `*.cs` file with no structure around it is not a project.
-
----
-
-## What is NOT a project
-
-Here the skill stays silent and offers nothing:
-
-- **Temporary directories** — anything under `%TEMP%`, `AppData\Local\Temp`, `/tmp`, scratchpad directories
-- **Downloads** — `Downloads` and its localised equivalents
-- **The agent's own service directories** — everything inside `~/.claude`, including `skills`, `plugins`, `projects`, `plans`
-- **Workbenches and scratch areas** — directories created for review, audit or experiments, with no codebase of their own. The sign: the contents consist entirely of reports, clones of other people's repositories and one-off scripts
-- **Directories inside `node_modules`, `vendor`, `.venv`, `dist`, `build`** — foreign or generated code
-- **Drive roots and the user's home directory** — even when they formally match the markers
-
----
-
-## Edge cases
-
-**A workbench with a git repository inside it.** If the folder holds a clone of somebody else's project for study, it is not our project. The sign: `origin` points at a foreign repository and there are no commits of our own.
-
-**A monorepo.** Documentation is kept at the repository root. For large subprojects inside it, a separate `CLAUDE.md` next to their root is acceptable if the user wants one — ask, do not decide alone.
-
-**An empty folder with a single `package.json`.** The marker is formally there, the codebase is not. Offering documentation is premature — say that the project is still empty and return to the question when code appears.
-
-**Cannot be determined.** Ask the user whether to treat this folder as a project. Do not decide silently in either direction.
-
----
-
-## Order of checks
-
-1. Determine the root: walk up to `.git` or to the folder holding the markers.
-2. Check the root against the exclusion list. If it matches — stay silent.
-3. Determine the profile from the markers: Unity, Garry's Mod, web, general. The profile selects the template.
-4. Check whether `CLAUDE.md`, `docs/ARCHITECTURE.md` and `docs/TECHNICAL.md` exist.
-5. Proceed according to `docs-procedure.md`.
-
-The profile is determined by the actual files, not by the folder's name.
+For other stacks use verified entry points and contracts. Never launch unknown tools to classify a project.

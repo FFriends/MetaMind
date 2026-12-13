@@ -1,0 +1,38 @@
+MetaMind 1.0.0
+[project] https://github.com/FFriends/MetaMind
+Base for this revision — ff16e08df84cdce4440319925f432b1a30feb3eb
+Packages — skill/ru/metamind and skill/en/metamind. Update both languages together.
+The base commit predates this revision. The release version appears above.
+
+1. Humanizer
+[idea] https://github.com/blader/humanizer
+Version used — 5.0.0
+Comparison commit — a7d8ee075f06e624024beac0d4485b179a5e16ab
+Source file — SKILL.md
+[idea] https://github.com/blader/humanizer/blob/a7d8ee075f06e624024beac0d4485b179a5e16ab/SKILL.md
+Ideas only. Remove stock phrases and keep the author's voice during editing.
+Local files — references/editing.md in both packages.
+Review new examples and editing techniques. Test Russian and English drafts
+for changes to facts, quotations, commands and the author's degree of certainty.
+
+2. Andrej Karpathy Skills
+[idea] https://github.com/multica-ai/andrej-karpathy-skills
+Previous address
+[idea] https://github.com/forrestchang/andrej-karpathy-skills
+Original commit and file unknown. Compare the rules themselves on the first review.
+Ideas only. Keep the solution simple and changes focused.
+Local files — references/rules.md in both packages.
+Review scope, preservation of adjacent code and verification of the result.
+Record the first verified comparison separately from the unknown historical revision.
+
+Manual updates
+Choose the source and pin the full SHA of the candidate commit. In GitHub Compare,
+compare the revision used with the candidate. Read changes in the listed files
+and check for moves. The links are for reference. There is no automatic updater.
+Put one link on each line. Start with [project] for the project URL.
+Prefix subsequent links with [idea] for ideas, [code] for code or [text] for borrowed
+text. Leave one space between the marker and the URL.
+Give each new source a separate entry with its URL, revision, contribution type
+(idea, text or code), source file and local destination. Mark unknowns explicitly.
+After approval and verification, record what was adopted. When a review leads to
+no changes, keep the version used and record the reviewed SHA and outcome separately.

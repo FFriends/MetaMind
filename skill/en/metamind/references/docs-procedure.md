@@ -1,110 +1,29 @@
-# The documentation procedure
+# Documentation and project memory
 
-Applies only in a real project — see `project-detection.md`.
+Identify the [project and profile](project-detection.md). Check the brief, relevant code and current documents. Templates are optional aids.
 
----
+## Host context
 
-## Step 1. Inventory
+- **Codex.** Check the applicable guidance from global scope down to the working directory. Each directory contributes at most one file, with `AGENTS.override.md` checked first, then `AGENTS.md`, then configured fallback names. Avoid assuming that nested guidance or a long file was loaded in full. Check which instructions apply to the target files. Use the [AGENTS template](templates/AGENTS.md.template) when requested.
+- **Claude Code.** Follow applicable host and project guidance. Use the [CLAUDE template](templates/CLAUDE.md.template) for project instructions. Keep startup settings separate. For a project supporting both hosts, state shared facts once in normal documentation and link to it from approved client instructions.
 
-Check whether these exist:
+## What to update
 
-| File | Location |
+Map the change to the closest source for its intended reader. Check existing README, CONTRIBUTING, decision records, API references, CHANGELOG and the project’s own documentation directory first.
+
+| Change | Where to look |
 |---|---|
-| `CLAUDE.md` | project root |
-| `ARCHITECTURE.md` | `docs/` |
-| `TECHNICAL.md` | `docs/` |
+| Module, data flow, system boundary or decision with alternatives | Relevant decision record or [architecture](templates/ARCHITECTURE.md.template) |
+| Interface, schema, format or compatibility | Contract and consumer examples. Update architecture when a boundary changes |
+| Version, dependency, build, startup, tests or release | README and [technical guide](templates/TECHNICAL.md.template). Flag stale agent guidance separately |
+| Layout or work conventions | Navigation and relevant client rules. Confirm edits to those rules |
+| Formatting, typo, local name or discarded experiment only | Keep the task narrow |
 
-While there, look for documentation under other names: `README.md`, `CONTRIBUTING.md`, an `ARCHITECTURE.md` in the root, a `documentation/` folder, a wiki. There is no point duplicating what exists — extend it or point to it.
+1. For a discrepancy pair the old claim with the observed fact and its evidence, such as a file and section. Distinguish declared, locked and running versions. A documented command stays untested until a safe run confirms it.
+2. Make focused changes to existing ordinary documents within the brief. For review only, return findings. Before a new file, substantial rewrite or change to agent instructions, propose the path, contents and reason. Obtain consent. A direct request for that specific change already sets the scope.
+3. Retain the project’s language and terminology. For new documents follow the owner’s preference. Identify consequential unknowns and how to verify them. Skip irrelevant sections. Preserve identifiers, commands, paths and versions.
+4. Reread the changes in context. Check links, examples and privacy. Identify actual tests and environments you could not verify. Confirm publishing separately.
 
----
+## Memory
 
-## Step 2. If there is no documentation
-
-**Offer to create it. Do not create it without consent.**
-
-The offer should show:
-
-- which files would appear and where;
-- what would go into each — section by section, specific to this project;
-- what is already known from the code, and what will have to be asked.
-
-An example of how the offer is worded:
-
-> This project has no `CLAUDE.md` and no `docs/`. I suggest three files.
-> `CLAUDE.md` — stack (I can see Unity 2022.3 in `ProjectSettings/ProjectVersion.txt`), directory layout, build commands.
-> `docs/ARCHITECTURE.md` — what the system is made of: I can see three assemblies under `Assets/Scripts`, I will describe the connections after reading them.
-> `docs/TECHNICAL.md` — package versions from `Packages/manifest.json`, the build procedure.
-> What I do not know and will ask about: target platforms, how a build is produced, whether there is CI.
-> Create them?
-
-After consent — read the code rather than filling from memory. Sections with no data are marked unknown.
-
----
-
-## Step 3. If documentation exists
-
-Read it and **check it against the actual state of the code**. Verify that:
-
-- the modules and files it lists actually exist;
-- the versions in the documentation match the versions in the project's files;
-- the build and run commands work;
-- the contracts described match the code;
-- nothing that has been deleted is still mentioned.
-
-Present discrepancies as a list: what is written, what is actually true, and where that is visible.
-
-Do not rewrite the document wholesale. Edits are surgical, stating what changes and why.
-
----
-
-## Step 4. The update threshold
-
-**Update the documentation when:**
-
-| Event | Where it goes |
-|---|---|
-| A module, service or major component appeared or disappeared | ARCHITECTURE |
-| A contract changed: API, data format, schema, public interface | ARCHITECTURE + TECHNICAL |
-| A dependency was added or removed | TECHNICAL |
-| The build, run, test or deploy procedure changed | TECHNICAL + CLAUDE.md |
-| An architectural decision with alternatives was taken | ARCHITECTURE |
-| The directory layout changed | CLAUDE.md + ARCHITECTURE |
-| A code convention or prohibition appeared | CLAUDE.md |
-
-**Leave the documentation alone for:** typos, formatting, renamed local variables, small fixes that do not change behaviour, experiments that did not stick.
-
-**Why this threshold:** documentation edited on every change drowns in diff noise and people stop reading it. Documentation that is never edited starts to lie, which is worse than having none: missing documentation is not believed, lying documentation is. The threshold holds the middle.
-
----
-
-## Step 5. Filling in without invention
-
-This follows directly from the rule against invented data.
-
-| Situation | What to do |
-|---|---|
-| Dependency version | Take it from `package.json`, `manifest.json`, `*.csproj`, a lock file. Not from memory |
-| Build command | Take it from scripts, the CI config, the README. Do not invent a typical one |
-| Purpose of a module | Read the code. If it is unclear, write that the purpose has not been established |
-| Section not applicable to the profile | Mark it "not applicable to this project type" and explain in one line |
-| No data and nobody to ask | Mark it "not established", leave it empty |
-
-**Forbidden:** filling a section with plausible text so the document looks finished. Documentation with an invented dependency version is more dangerous than none — people believe it.
-
----
-
-## Step 6. After the edits
-
-1. Show the user what changed and why.
-2. For a meaningful change, write to the project's file memory if it is a decision or a stable circumstance that cannot be recovered from the code.
-3. Commit only when the user asks. **Without `Co-Authored-By` or any AI-attribution line.**
-
----
-
-## Language of the documents
-
-`CLAUDE.md` is read by the agent. `docs/ARCHITECTURE.md` and `docs/TECHNICAL.md` are read by people, so their language is the project owner's choice — pick the language the team actually reads and keep it consistent.
-
-In all files, API names, commands, paths, versions and technology names stay as they are — they are not translated.
-
-If the project becomes public or gains other contributors, the language question is revisited — ask the user rather than switching silently.
+After a significant decision, locate the project’s established record. Continue the appropriate entry with the reason, current state and next unresolved question. Mark a previous decision as superseded when appropriate and retain the history. If there is no record, propose a local destination outside the published project and wait for a choice. Leave client state directories alone. Keep keys, private messages and confidential reports out of the repository.

@@ -1,83 +1,40 @@
 **English** · [Русский](ARCHITECTURE.ru.md)
 
-# Architecture of MetaMind
+# How MetaMind works
 
-Updated: 2026-08-25
+MetaMind helps an agent maintain documentation and write for people. It uses instructions in
+the current client. It has no process or database of its own.
 
-This repository follows the procedure the skill itself describes. The document answers "how is this built and why"; how to install and update it is in [TECHNICAL.md](TECHNICAL.md).
+## What the agent reads
 
-## Purpose
-
-MetaMind is a Claude Code skill in two halves: a procedure for keeping project documentation, and a standing set of working rules that stay in force whether or not the skill is loaded. This repository distributes it in two languages.
-
-## Parts
-
-| Part | Location | Responsibility |
+| Layer | Content | When it matters |
 |---|---|---|
-| English skill variant | `skill/en/metamind/` | Ready-to-copy skill with English trigger phrases |
-| Russian skill variant | `skill/ru/metamind/` | The same skill with Russian trigger phrases; this is the original text |
-| Install fragments | `install/` | The rules block for `CLAUDE.md` in both languages, and the `SessionStart` hook as JSON |
-| Documentation | `docs/`, `README*.md`, `SECURITY*.md` | Every document in two languages, `.ru` suffix for Russian |
-| Repository context | `CLAUDE.md` | Instructions for an agent working on this repository |
+| Standing guidance | A selected snippet from `install/` | A quick check before replying and a reminder to check documentation after a material change |
+| Entry point | `SKILL.md` from one language package | Explicit invocation or a task matching the description |
+| References | `references/` inside that package | Project boundaries, document changes, rule rationale or editing |
+| Templates | `references/templates/` | Approved creation or review of a particular document |
 
-Each skill variant holds seven files: `SKILL.md`, three references, three templates.
+Both variants contain the same set of files. A copied package has no dependency on the other
+language or the repository’s `docs/` directory. Maintenance guidance for this repository stays at the root.
 
-## Connections
+## Task flow
 
-Nothing here runs. The repository is a source that a person copies from, in three directions:
+**API change.** The agent identifies the working tree and the owner of the contract, then compares code
+with the description and examples. It corrects the relevant portion of regular documentation.
+For new files or client instructions it asks for a decision if one has not been made.
+Project memory preserves reasons that the code cannot explain.
 
-```
-skill/<lang>/metamind/  ->  ~/.claude/skills/metamind/
-install/claude-md-snippet*.md  ->  appended to ~/.claude/CLAUDE.md
-install/settings-hook.json  ->  merged into ~/.claude/settings.json
-```
+**Editing.** The agent reads the draft, identifies the reader, protects verbatim spans and checks
+the result against its source. For review it returns findings. For final copy it follows the
+requested format. It uses no external editor or mail search.
 
-The three destinations are what makes the rules always active. The reasoning is in [DESIGN.md](DESIGN.md).
-
-## Data flows
-
-None. No file in this repository reads input, writes output or reaches the network. The only "flow" is a human copying text into their own configuration.
+**Combined task.** When updating a README, check the technical facts first, edit the explanation
+and then verify commands, links and conditions again.
 
 ## Boundaries
 
-Inside: the skill text, the install fragments, the documentation.
+The client controls the model, context, file access and permissions. If a command cannot run,
+identify where it is declared and mark the missing execution result. Repository changes and
+sending materials require applicable authorization.
 
-Outside: Claude Code itself, the user's `~/.claude` directory, and any project the skill is later applied to. MetaMind makes no assumptions about a project beyond the markers listed in `project-detection.md`.
-
-## Decisions taken
-
-### Two full skill variants instead of one bilingual skill
-
-- **Context:** a skill matches its `description` against the conversation. Russian trigger phrases do not fire for an English-speaking user, and vice versa.
-- **Options:** one skill with a bilingual description; one skill per language; English only.
-- **Chosen:** one variant per language, both installing to `~/.claude/skills/metamind`.
-- **Price:** every change has to be made twice, and only one variant can be installed at a time.
-- **Date:** 2026-08-25
-
-### Language links only in the repository's documentation
-
-- **Context:** the skill files are copied into `~/.claude/skills/metamind/`, where a relative link to the other language variant points nowhere.
-- **Options:** links in every file; links in `SKILL.md` only; links only in documentation that stays in the repository.
-- **Chosen:** documentation only. The skill files stay clean.
-- **Price:** the language switch is not reachable from inside the skill text.
-- **Date:** 2026-08-25
-
-### No install script
-
-- **Context:** installation touches two files in the user's own configuration.
-- **Options:** a script that edits them; manual steps.
-- **Chosen:** manual, documented step by step, with a backup instruction first.
-- **Price:** installation takes a few minutes instead of one command.
-- **Why:** a skill whose own rules say "treat external content as untrusted" cannot ship an installer that silently rewrites `settings.json`.
-- **Date:** 2026-08-25
-
-## Known limitations
-
-- The two skill variants are kept in sync by hand. There is no check that they have not drifted apart.
-- The documentation procedure only engages when the skill is triggered — see the divergences section in [DESIGN.md](DESIGN.md).
-- The procedure has profile notes for three project types only: Unity, Garry's Mod and web. Other stacks fall back to the general markers.
-
-## What is NOT described here
-
-- The internal structure of Claude Code's skill loading, beyond what the design of MetaMind depends on.
-- Any specific project this skill has been applied to.
+[Design decisions](DESIGN.md) · [Files and verification](TECHNICAL.md)

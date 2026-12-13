@@ -1,0 +1,26 @@
+# AGENTS.md template for Codex
+
+Check instruction scope and applicable overrides first. Agree on the file or rule change. Keep the sections the project needs, use the owner’s preferred language and replace prompts with verified information.
+
+```markdown
+# Project name
+
+State who uses this project and which directories these instructions cover.
+
+## Where to start
+
+List the entry point, relevant package or scene and the source of version information.
+Point to the maintained architecture and setup guides. Name generated or vendored paths.
+
+## Verify a change
+
+Give the working directory, shell, prerequisites and the smallest useful test.
+Record the expected observable result. Distinguish documented commands from tested ones.
+
+## Boundaries
+
+State the local conventions, actions that need confirmation and parts to leave alone.
+Note any narrower package rules. Keep credentials and personal preferences outside this file.
+```
+
+Keep the guidance short and check links relative to the destination. Leave global settings, logs and reference manuals in their own locations.

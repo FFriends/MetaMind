@@ -1,0 +1,26 @@
+# Шаблон AGENTS.md для Codex
+
+Сначала проверь область инструкций и действующие переопределения. Согласуй добавление файла или изменение правил. Возьми из примера нужные разделы, замени подсказки проверенными данными. Для нового файла выбери язык владельца проекта. Ниже английский пример.
+
+```markdown
+# Project name
+
+State who uses this project and which directories these instructions cover.
+
+## Where to start
+
+List the entry point, relevant package or scene and the source of version information.
+Point to the maintained architecture and setup guides. Name generated or vendored paths.
+
+## Verify a change
+
+Give the working directory, shell, prerequisites and the smallest useful test.
+Record the expected observable result. Distinguish documented commands from tested ones.
+
+## Boundaries
+
+State the local conventions, actions that need confirmation and parts to leave alone.
+Note any narrower package rules. Keep credentials and personal preferences outside this file.
+```
+
+Сохраняй указания короткими. Проверяй, что ссылки разрешаются относительно места назначения. Не дублируй глобальные настройки, журналы и содержимое справочников.

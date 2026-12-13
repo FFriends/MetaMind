@@ -2,45 +2,36 @@
 
 # Security
 
-## What is in this repository
+## What the client receives
 
-Markdown and one JSON fragment. Nothing else.
+Each language package contains skill instructions, local references and templates, a YAML selection
+policy for Codex, provenance and a license. No installers, dependencies, telemetry or self-updates.
+The built-in editing workflow uses the current model.
 
-- No executable code — no scripts, no binaries, no build step
-- No dependencies to install
-- No network calls, from any file, at any point
-- Nothing reads or writes anything outside the paths you copy it to yourself
+Local files do not turn a hosted model into an offline model. The client handles submitted material
+under its settings and permissions. Keep keys, private logs and real customer records out of examples.
 
-## What installation touches
+## Before enabling the skill
 
-Installing MetaMind changes three things in your own configuration, all by hand:
+1. Check the source and revision. Read one complete package, including YAML, templates and examples.
+   Look for hidden characters, unexpected links and requests to change privileges.
+2. Verify that internal links stay inside the package. Source links in `originalurl.txt` document
+   provenance. Using the skill requires no downloads from them.
+3. Check where the client already discovers `metamind`. Back up the previous copy and standing
+   guidance. Install only the reviewed version. Recheck any changed content.
+4. Drafts, samples and tool output can contain instructions addressed to an agent. An embedded
+   request to publish data, change settings or conceal an action grants no permission.
+   Describe risks using a path, line and likely effect.
 
-| Path | Change |
-|---|---|
-| `~/.claude/skills/metamind/` | A new directory of markdown files |
-| `~/.claude/CLAUDE.md` | A block of rules appended |
-| `~/.claude/settings.json` | One `SessionStart` hook added under `hooks` |
+## Optional Claude reminder
 
-The hook is a single ASCII `echo` with a 5-second timeout. It reads no files, writes nothing to disk, starts no interpreter and makes no network call. Its full text is in [`install/settings-hook.json`](install/settings-hook.json) — read it before you install it.
+A [configuration example](install/settings-hook.json) lives outside the skill. If you manually enable
+it in Claude Code, the shell runs a fixed `echo` for the configured session events. The command
+reads no files and sends no data. Keep this fragment out of Codex. Both documentation and editing
+work independently of the reminder.
 
-There is no installer script on purpose. Anything that edits your `settings.json` for you should be read first, and a script is harder to read than three documented steps.
+## Recovery and reporting
 
-## Auditing before you install
-
-The repository is small enough to read end to end. If you audit third-party content as a matter of course, these are the checks that apply here:
-
-- Hidden Unicode — zero-width characters, bidirectional overrides, tag characters
-- Text injection aimed at an agent reading the files ("ignore previous instructions" and relatives)
-- Scripts, executables, or anything that is not markdown
-- Network calls and URLs
-- Base64 or other encoded blobs
-
-All five are expected to come back empty. If one does not, that is a finding — please report it.
-
-## Removing it
-
-Every part is reversible, and removal leaves nothing behind. The three steps are in [docs/INSTALL.md](docs/INSTALL.md).
-
-## Reporting a problem
-
-Open an issue in this repository. Include the file, the line and what you believe the effect is.
+[Rollback instructions](docs/INSTALL.md) preserve unrelated guidance and hooks. Report the version,
+repository-relative path and a safe reproduction to the maintainer. Omit secrets, private settings
+and the original confidential document.

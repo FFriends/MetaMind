@@ -1,75 +1,48 @@
 **English** · [Русский](TECHNICAL.ru.md)
 
-# Technical documentation for MetaMind
+# Technical reference
 
-Updated: 2026-08-25
+## Release 1.0.0 contents
 
-Answers "how do I install this, change it and not break it". Why it is built this way is in [ARCHITECTURE.md](ARCHITECTURE.md).
+Each of `skill/en/metamind` and `skill/ru/metamind` contains 13 files.
 
-## Stack and versions
-
-| Component | Version | Read from |
-|---|---|---|
-| Content format | Markdown + YAML front matter | the files themselves |
-| Runtime | none | there is no executable code in this repository |
-| Dependencies | none | nothing to install, nothing to build |
-
-The only requirement on the consuming side is a Claude Code installation that loads skills from `~/.claude/skills/`.
-
-## Install paths
-
-| Source | Destination |
+| Package path | Purpose |
 |---|---|
-| `skill/en/metamind/` or `skill/ru/metamind/` | `~/.claude/skills/metamind/` |
-| `install/claude-md-snippet.md` or `.ru.md` | appended to `~/.claude/CLAUDE.md` |
-| `install/settings-hook.json` | merged into `~/.claude/settings.json` under `hooks` |
+| `SKILL.md` | Name and description in YAML, workflow selection |
+| `agents/openai.yaml` | Implicit selection policy for Codex |
+| `references/rules.md` | Working rules and rationale |
+| `references/project-detection.md` | Boundaries, exclusions and profiles |
+| `references/docs-procedure.md` | Documentation checks and project memory |
+| `references/editing.md` | Editing guidance and examples |
+| `references/templates/` | Four templates for AGENTS, CLAUDE, ARCHITECTURE and TECHNICAL |
+| `PROVENANCE.md`, `originalurl.txt`, `LICENSE` | Origin, version, design references and license |
 
-Step-by-step instructions: [INSTALL.md](INSTALL.md).
-
-## File inventory
-
-Each skill variant contains the same seven files:
-
-```
-metamind/
-├── SKILL.md
-└── references/
-    ├── rules.md
-    ├── docs-procedure.md
-    ├── project-detection.md
-    └── templates/
-        ├── CLAUDE.md.template
-        ├── ARCHITECTURE.md.template
-        └── TECHNICAL.md.template
-```
-
-Repository documentation exists as pairs: `NAME.md` in English and `NAME.ru.md` in Russian, each linking to the other in its first line.
+There is no build or runtime of its own. The client needs skill support and access to the selected folder.
+Files in `install/` are for setup only. Keep them outside the active skill.
 
 ## Contracts
 
-**Skill front matter.** `SKILL.md` starts with YAML holding two fields: `name` (must equal the directory name, `metamind`) and `description` (what the model matches the conversation against). Changing `description` changes when the skill fires; changing `name` breaks the skill unless the directory is renamed with it.
+- `name` matches the folder. `description` occupies one quoted YAML line.
+  Put important terms first in case the client shortens the catalog.
+- `allow_implicit_invocation: true` permits automatic selection. Verify explicit invocation separately.
+- Files ending in `.md.template` contain Markdown. They are inactive examples. Fill the necessary
+  sections with verified project facts before using them.
+- The optional Claude configuration example contains one `SessionStart` entry, a five-second timeout
+  and a fixed ASCII message. It does not configure Codex.
 
-**Hook block.** `install/settings-hook.json` holds a `hooks.SessionStart` array entry with `matcher`, `type: command`, `command`, `timeout` and `statusMessage`. The `command` is a single ASCII `echo`. Keep it ASCII: the text goes through the shell, and non-ASCII output from a Windows console arrives mangled.
+## Troubleshooting
 
-## Updating the skill
+| Observation | Check |
+|---|---|
+| Missing skill | Check name, directory depth, file access and YAML in a new session. Look for another copy with the same name. |
+| Explicit invocation works but matching fails | Compare the task with the description. Check the selection policy and catalog available to that client. |
+| Codex standing guidance is missing | Check the actual `CODEX_HOME`, higher priority files, working directory and project instruction size budget. |
+| Cyrillic looks garbled | Read explicitly as UTF-8. Compare editor and terminal output before deciding whether to resave. |
+| The installer can read a file but the client cannot | Repeat without elevated access and inspect inherited permissions. Avoid granting access to the entire profile. |
 
-1. Make the change in one language variant.
-2. Apply the same change to the other variant in the same commit. The two are kept in sync by hand — there is no automated check.
-3. If the change affects the rules, update `install/claude-md-snippet.md` and `install/claude-md-snippet.ru.md` too: the short version of the rules lives there, not in the skill.
-4. If the change affects how the parts fit together, update `ARCHITECTURE*.md` and, when a decision with alternatives was made, add it to the decisions section.
+## Maintenance
 
-## Common problems
-
-| Symptom | Cause | What to do |
-|---|---|---|
-| The skill never fires | The installed variant's `description` is in the other language | Install the variant matching the language you work in |
-| Both variants seem installed | They share one destination path | Only one can exist at `~/.claude/skills/metamind`; reinstall the one you want |
-| The rules are ignored until documentation is mentioned | Only the skill was installed, steps 2 and 3 were skipped | Add the `CLAUDE.md` snippet and the hook |
-| The startup banner is garbled | Non-ASCII text in the hook command | Keep the hook command ASCII; localised text belongs in `CLAUDE.md` |
-| Claude Code fails to start after step 3 | `settings.json` is no longer valid JSON | Restore the backup and merge the block again, minding the commas |
-| `CLAUDE.md.template` renders oddly on GitHub | It contains a fenced block nested inside a fenced block, so the outer fence closes early | Known and deliberate: the file reads correctly as text for an agent, and both variants stay identical |
-
-## What is NOT described here
-
-- The internals of Claude Code's skill loading.
-- Any project that this skill has been applied to.
+Keep both languages, affected snippets and [verification scenarios](TESTING.md) in sync.
+Check links in the full repository and in each isolated package. List the environments actually
+tested in the release report. A successful test on one client or Windows release does not establish
+compatibility with another.
