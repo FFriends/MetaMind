@@ -19,6 +19,10 @@ language or the repository’s `docs/` directory. Maintenance guidance for this 
 
 ## Task flow
 
+**Task stage.** Before editing, the agent distinguishes interviews, plan requests and implementation instructions using the client mode and decisions in chat. No separate state store is involved.
+
+**Standard.** Before relying on a requirement, the agent identifies jurisdiction and date, checks publisher and regulator information with available client tools and reports the edition, transition dates and gaps in evidence.
+
 **API change.** The agent identifies the working tree and the owner of the contract, then compares code
 with the description and examples. It corrects the relevant portion of regular documentation.
 For new files or client instructions it asks for a decision if one has not been made.

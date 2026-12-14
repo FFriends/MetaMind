@@ -26,4 +26,6 @@ Map the change to the closest source for its intended reader. Check existing REA
 
 ## Memory
 
+Check the [current stage](rules.md) first. During interviews and planning keep decisions in chat, except for a separately requested record that the client mode permits.
+
 After a significant decision, locate the project’s established record. Continue the appropriate entry with the reason, current state and next unresolved question. Mark a previous decision as superseded when appropriate and retain the history. If there is no record, propose a local destination outside the published project and wait for a choice. Leave client state directories alone. Keep keys, private messages and confidential reports out of the repository.

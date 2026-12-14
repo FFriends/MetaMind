@@ -48,6 +48,20 @@ directory. Keep system policy, global encoding and quarantine permissions unchan
 4. Start a new Claude Code session and try `/metamind`. Use the same synthetic editing
    example as in Codex.
 
+## Personal preferences
+
+Interviews, planning and execution are separate by default. For stricter boundaries, add only the selected instructions to your client’s standing guidance. These examples do not enable anything by themselves.
+
+**Separate entry into Plan Mode in Codex**
+
+> In ordinary mode, finish an interview with a recap and wording for a new message with Plan Mode enabled. Wait for that message. For a direct work-plan request in ordinary mode, also remind me to enable Plan Mode. If already in Plan Mode, produce only the plan after I confirm the decisions. Implementation requires a separate instruction in a suitable mode.
+
+**Approval before consulting Russian sources**
+
+> First check permitted sources outside Russia. If insufficient, name the standard, official Russian resource and reason before each check. Wait for my approval. A different resource, standard or task requires a new decision.
+
+If the client does not expose its mode, clarify it in chat. If there is no dedicated planning mode, use separate messages to switch stages.
+
 ## Updating and reverting
 
 Review changes to the package and standing guidance separately. Keep versions distinct.

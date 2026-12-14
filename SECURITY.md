@@ -11,6 +11,8 @@ The built-in editing workflow uses the current model.
 Local files do not turn a hosted model into an offline model. The client handles submitted material
 under its settings and permissions. Keep keys, private logs and real customer records out of examples.
 
+Search for standards using only public identifiers, year, country and subject. Keep internal codes, contracts, screenshots and client names out of search queries. Check the source’s address and owner before visiting it, including redirects. If permitted sources are unavailable, state which conclusions remain open.
+
 ## Before enabling the skill
 
 1. Check the source and revision. Read one complete package, including YAML, templates and examples.

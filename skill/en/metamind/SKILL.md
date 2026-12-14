@@ -1,11 +1,13 @@
 ---
 name: metamind
-description: "Maintain project docs and decision notes. Check README, AGENTS.md, CLAUDE.md, architecture or technical guides against code. Draft commit messages, PRs, announcements, reports and letters. Review or rewrite prose in the author's voice. Сверь документацию, запиши решение, составь сообщение коммита или анонс, вычитай или перепиши текст. Skip ordinary answers, Git help and isolated typos."
+description: "Maintain project docs and decision notes, check technical standards and guide interviews before planning project work. Compare README with code, check GOST, EN or ISO editions, draft commits, PRs, reports, announcements and letters, review or rewrite prose. Сверь документацию, проверь актуальность ГОСТ, расспроси перед планом, разбей работу на этапы, вычитай текст. Skip quoted commands, everyday questions, Git help and isolated typos."
 ---
 
 # MetaMind
 
 Use just the steps the task needs. Invoke `$metamind` in Codex or `/metamind` in Claude Code. A command shown in a quotation is an example.
+
+Before an interview or planning project work, read the [rules for changing stages](references/rules.md). Apply them to project notes too. For a task using a technical standard, apply the [status and applicability checks](references/rules.md) before relying on or changing a reference. Apply both conditions in mixed tasks.
 
 ## Choose a path
 

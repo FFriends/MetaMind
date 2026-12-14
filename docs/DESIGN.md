@@ -27,6 +27,12 @@ the writer’s position and the details supplied.
 A terse chat can accompany a letter, announcement or technical guide written for its own audience.
 A separate skill may define the structure of a PR. MetaMind looks after the wording within it.
 
+## Two separate checks
+
+A new edition can have a future effective date, and a contract can refer to an older one. The agent checks the history of the standard and the basis for applying it separately. Cite evidence with the relevant finding. The skill keeps no fixed list of current editions.
+
+An interview establishes what the user wants. Confirming the answers closes the discussion. Subsequent requests and the client’s capabilities determine when to plan and when to act. This keeps both working files and decision records intact until work starts.
+
 ## Owner preferences
 
 - Language for new documents. For example, English agent instructions and Russian team guides.

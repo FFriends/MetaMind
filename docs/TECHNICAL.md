@@ -2,7 +2,7 @@
 
 # Technical reference
 
-## Release 1.0.1 contents
+## Release 1.1.0 contents
 
 Each of `skill/en/metamind` and `skill/ru/metamind` contains 13 files.
 
@@ -10,7 +10,7 @@ Each of `skill/en/metamind` and `skill/ru/metamind` contains 13 files.
 |---|---|
 | `SKILL.md` | Name and description in YAML, workflow selection |
 | `agents/openai.yaml` | Implicit selection policy for Codex |
-| `references/rules.md` | Working rules and rationale |
+| `references/rules.md` | Standards checks, workflow stages, authority and rationale |
 | `references/project-detection.md` | Boundaries, exclusions and profiles |
 | `references/docs-procedure.md` | Documentation checks and project memory |
 | `references/editing.md` | Editing guidance and examples |
@@ -29,6 +29,8 @@ Files in `install/` are for setup only. Keep them outside the active skill.
   sections with verified project facts before using them.
 - The optional Claude configuration example contains one `SessionStart` entry, a five-second timeout
   and a fixed ASCII message. It does not configure Codex.
+- Standards checks rely on primary sources available to the client. A status check alone cannot establish compliance.
+- Interviews and planning use the current conversation and client mode. The skill cannot toggle the mode. Search and interview helpers are optional.
 
 ## Troubleshooting
 

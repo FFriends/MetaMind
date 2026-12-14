@@ -1,57 +1,94 @@
-**English** · [Русский](README.ru.md)
+![MetaMind. Инженер в защитных очках между бирюзовой нейросетью и планетой с кольцами](assets/readme/metamind.webp)
 
-# MetaMind
+<h1 align="center">MetaMind для Codex и Claude Code</h1>
 
-**Project documentation checks and prose editing for Codex and Claude Code.**
+<p align="center">
+  Скилл сверяет документацию с кодом, записывает причины решений и редактирует тексты в вашем стиле.
+</p>
 
-[Install](docs/INSTALL.md) · [Try the checks](docs/TESTING.md) · [Security](SECURITY.md) · [Architecture](docs/ARCHITECTURE.md)
+<p align="center">
+  <strong>Русский</strong> · <a href="README.en.md">English</a> &nbsp; / &nbsp;
+  <a href="docs/INSTALL.ru.md">Установка</a> ·
+  <a href="docs/TESTING.ru.md">Примеры</a> ·
+  <a href="docs/ARCHITECTURE.ru.md">Как это работает</a> ·
+  <a href="SECURITY.ru.md">Безопасность</a>
+</p>
 
-Ask MetaMind to check a guide against the code, record why a decision was made or describe
-a change in terms the reader can use. Editing is part of the skill. It needs no extra program,
-API key or subscription.
+## Сверить инструкцию с кодом
 
-## Try it in Codex
+<img align="right" width="36%" src="assets/readme/check.gif" alt="Героиня сравнивает код с инструкцией, находит расхождение и ставит галочку.">
 
-> `$metamind` Check whether the README matches the current startup procedure. Leave the file untouched.
+> `$metamind` Сверь пример экспорта в README с кодом. Покажи, что устарело. Файлы пока не меняй.
 
-> Draft a commit message from the staged changes. Explain what changed for the user.
+Допустим, в README указан флаг `--output`, а программа принимает только `--out`. MetaMind покажет, где расходятся пример и код, и предложит исправленную команду. Файл останется без изменений.
 
-> Shorten this announcement for the team. Keep deadlines, uncertainty and direct quotes intact.
+Если изменился API, способ сборки или структура проекта, можно попросить обновить затронутые разделы. Создание новых документов, крупные правки и изменения в `AGENTS.md` или `CLAUDE.md` требуют согласования.<br clear="all">
 
-**An editing example**
+## Отредактировать текст
 
-| Draft | Result |
-|---|---|
-| Work has been completed to provide the ability to resume a download after loss of connectivity. | You can resume a download if the connection drops. |
-| We plan to restore search by this evening if the index finishes updating. | We plan to restore search by this evening if the index finishes updating. |
+<img align="right" width="36%" src="assets/readme/edit.gif" alt="Героиня зачёркивает повтор карандашом, перечитывает строку и улыбается.">
 
-The second sentence already gives a time and a condition. A promise to restore search this evening would change its meaning.
+> Сократи объявление для команды. Сохрани условие и объясни, что изменилось.
 
-## What to expect
+**До**<br>
+При обрыве связи можно продолжить загрузку. Если соединение прервётся, начинать загрузку заново не придётся.
 
-| Task | Result |
-|---|---|
-| An API, build step or directory structure changed | A check of the affected guidance against the source. New files and changes to agent instructions require an agreed scope. |
-| A decision is hard to reconstruct from Git | A short entry in the existing project record. If one is missing, a proposed local destination. |
-| Review a draft | Findings and questions for the writer. The file stays untouched. |
-| Deliver finished copy | Writing for the intended reader, preserving facts, voice and technical spans. |
+**После**<br>
+Если связь прервётся, загрузку можно продолжить.
 
-With standing guidance installed, everyday replies get a short self-check. Ask for an explanation
-of the edits when you need one.
+Вторая фраза повторяла первую. Убрали повтор и сохранили условие — обрыв связи.<br clear="all">
 
-## Quick setup
+А вот фразу «Планируем вернуть поиск к вечеру, если индекс успеет обновиться» лучше сохранить. Сокращение до «Вернём поиск к вечеру» превратило бы план в обещание.
 
-1. Select the [English](skill/en/metamind/SKILL.md) or [Russian](skill/ru/metamind/SKILL.md) package. Both descriptions cover both languages. Review it and copy **one complete folder**.
-2. For personal use choose `~/.agents/skills/metamind/` in Codex or `~/.claude/skills/metamind/` in Claude Code. Keep existing copies separate during an update.
-3. Pick your client’s snippet for standing guidance. Codex uses `AGENTS.md`. Verify in a new session.
+| Просьба | Что вы получите |
+| --- | --- |
+| Оцени черновик | Замечания и вопросы к автору. Текст останется прежним. |
+| Перепиши для читателя | Готовый текст в вашем стиле. Сроки, числа, цитаты и команды сохранятся. |
+| Покажи правки | Итоговый текст и причины существенных изменений. Если правок нет, MetaMind об этом скажет. |
 
-The [Windows 10 and 11 guide](docs/INSTALL.md) covers setup, updates and rollback.
-Codex needs no hook. The old Claude reminder remains an optional extra.
+## Сохранить контекст проекта
 
-## Limits
+**Записать решение.** «Зафиксируй, почему для экспорта оставили только CSV». MetaMind добавит запись в существующий журнал решений. Если журнала нет, предложит место для локальной записи. Причину возьмёт из материалов задачи или уточнит у вас.
 
-MetaMind runs within the current model. The package makes no network requests, downloads
-no updates and gathers no samples from other conversations. It cannot grant permissions or
-watch files in the background. Invoke it explicitly when automatic selection misses a task.
+**Подготовить коммит.** «Составь заголовок по подготовленным изменениям». Для исправления экспорта пустой таблицы подойдёт `Экспорт CSV сохраняет заголовки даже без строк данных`. Коммит и публикация требуют отдельного поручения.
 
-[Design decisions](docs/DESIGN.md) · [Technical reference](docs/TECHNICAL.md) · [MIT license](LICENSE)
+## Проверить стандарт на нужную дату
+
+> Сверь стандарты из приложения к договору. Какие редакции действовали на дату подписания, какие действуют сегодня и чем их заменили? Сам договор не меняй.
+
+MetaMind уточнит страну и область применения, проверит поправки, частичные замены и переходные сроки. Для нескольких документов сведёт результаты в таблицу со ссылками на источники. Если в договоре указана прежняя редакция, она останется в тексте.
+
+Карточки издателя может хватить для проверки статуса. Чтобы подтвердить соответствие конкретному пункту, нужны сам пункт и данные о его выполнении.
+
+## Обсудить задачу до начала работы
+
+> Расспроси меня перед планом миграции. Сначала изучи проект и выясни, что нельзя потерять.
+
+На этапе интервью агент читает материалы, задаёт вопросы и подводит итог в чате. Код, документы и журнал решений остаются на месте. После согласования плана нужна отдельная команда на реализацию.
+
+В Codex можно [включить остановку перед Plan Mode](docs/INSTALL.ru.md). Тогда в обычном режиме интервью завершится подсказкой для следующего сообщения. Если нужен план урока или статьи, его можно получить сразу.
+
+## Быстрый старт
+
+1. Выберите [русский](skill/ru/metamind/SKILL.md) или [английский](skill/en/metamind/SKILL.md) пакет. Оба распознают запросы на двух языках. [Проверьте содержимое](SECURITY.ru.md). Если скилл уже установлен, сохраните прежнюю копию отдельно.
+2. Скопируйте **одну папку `metamind` целиком**. Файл `SKILL.md` должен лежать прямо в ней.
+
+   - **Codex** · вызов `$metamind`<br>
+     `~/.agents/skills/metamind/`
+   - **Claude Code** · вызов `/metamind`<br>
+     `~/.claude/skills/metamind/`
+
+3. Чтобы агент вычитывал повседневные ответы и сверял документацию после важных изменений, добавьте нужные правила в [AGENTS.md для Codex](install/agents-md-snippet.ru.md) или [CLAUDE.md для Claude Code](install/claude-md-snippet.ru.md). Для Codex хуки не нужны. В Claude Code напоминание при старте можно подключить отдельно.
+4. Откройте новую сессию и попробуйте первый запрос. Если агент не распознал задачу, вызовите скилл явно.
+
+[Установка в Windows 10 и 11, обновление и откат](docs/INSTALL.ru.md) · [Проверка после установки](docs/TESTING.ru.md)
+
+## Границы и приватность
+
+Редактор встроен в MetaMind. Для него не нужны отдельная программа, API-ключ или подписка. Скилл работает в текущей модели и с правами вашего клиента. Если вы используете облачную модель, переданный ей текст обрабатывается в облаке.
+
+У скилла нет собственных сетевых программ, автообновлений и фонового наблюдения за файлами. Для проверки стандартов агент пользуется доступным поиском клиента. В запросы попадают только публичные сведения о стандарте. Образцы вашего стиля из других чатов не собираются.
+
+Обложка и GIF хранятся в `assets/readme/`. Для установки проверяйте выбранную папку скилла отдельно. CriticalMind 1.2.3 не может полностью проверить архив с изображениями.
+
+[Принятые решения](docs/DESIGN.ru.md) · [Технический справочник](docs/TECHNICAL.ru.md) · [Лицензия MIT](LICENSE)
