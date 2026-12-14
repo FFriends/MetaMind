@@ -1,6 +1,6 @@
 ![MetaMind. An engineer in goggles between a turquoise neural network and a ringed planet](assets/readme/metamind.webp)
 
-<h1 align="center">MetaMind for Codex and Claude Code</h1>
+<h1 align="center">MetaMind for ChatGPT and Codex</h1>
 
 <p align="center">
   A skill that checks docs against code, records decisions and edits drafts in your own voice.
@@ -11,7 +11,7 @@
   <a href="docs/INSTALL.md">Install</a> ·
   <a href="docs/TESTING.md">Examples</a> ·
   <a href="docs/ARCHITECTURE.md">How it works</a> ·
-  <a href="SECURITY.md">Security</a>
+  <a href="SECURITY.en.md">Security</a>
 </p>
 
 ## Check a guide against the code
@@ -22,7 +22,7 @@
 
 Suppose the README uses `--output` but the program only accepts `--out`. MetaMind points out the mismatch and suggests a corrected command. The file stays as it was.
 
-After a change to an API, build step or directory structure, ask MetaMind to update the affected sections. New documents, major revisions and edits to `AGENTS.md` or `CLAUDE.md` need your agreement.<br clear="all">
+After a change to an API, build step or directory structure, ask MetaMind to update the affected sections. New documents, major revisions and edits to `AGENTS.md` need your agreement.<br clear="all">
 
 ## Edit a draft
 
@@ -70,16 +70,10 @@ In Codex, you can [require a pause before Plan Mode](docs/INSTALL.md). An ordina
 
 ## Quick start
 
-1. Choose the [English](skill/en/metamind/SKILL.md) or [Russian](skill/ru/metamind/SKILL.md) package. Both understand requests in either language. [Review the contents](SECURITY.md) and back up any existing copy.
-2. Copy **one complete `metamind` folder** to the path for your client. The folder should contain `SKILL.md` directly.
-
-   - **Codex** · invoke with `$metamind`<br>
-     `~/.agents/skills/metamind/`
-   - **Claude Code** · invoke with `/metamind`<br>
-     `~/.claude/skills/metamind/`
-
-3. For a light check of everyday replies and a reminder to review relevant docs, merge the standing guidance you want into [AGENTS.md for Codex](install/agents-md-snippet.md) or [CLAUDE.md for Claude Code](install/claude-md-snippet.md). Codex needs no hook. Claude Code has an optional startup reminder.
-4. Open a new session and try the first prompt. If automatic selection misses a task, invoke the skill explicitly.
+1. Choose the [English](skill/en/metamind/SKILL.md) or [Russian](skill/ru/metamind/SKILL.md) package. Both understand requests in either language. [Review the contents](SECURITY.en.md) and back up any existing copy.
+2. For **Codex on Windows 10 and 11**, copy one complete `metamind` folder to `~/.agents/skills/metamind/`. The folder should contain `SKILL.md` directly. For standing guidance, compare the [AGENTS.md snippet](install/agents-md-snippet.md) with your existing instructions. No hooks are required.
+3. In **ChatGPT and ChatGPT for Windows**, check whether your workspace offers the skill. For an explicit invocation, type `@` and select MetaMind if listed. A local Codex installation does not guarantee availability in another chat.
+4. Try the first prompt in a new session. In Codex, use `$metamind`. Without project access, the agent can review only the material you provide.
 
 [Windows 10 and 11 setup, updates and rollback](docs/INSTALL.md) · [Verify the installation](docs/TESTING.md)
 
@@ -89,6 +83,6 @@ Editing is built into MetaMind. It needs no separate program, API key or subscri
 
 The skill has no networking code, automatic updater or background file monitor. To check standards, the agent uses the client’s available search tools and queries only public information about the standard. It does not search other conversations for writing samples.
 
-The cover and GIFs live in `assets/readme/`. Review the selected skill folder separately before installing it. CriticalMind 1.2.3 cannot fully inspect an archive containing images.
+The cover and GIFs live in `assets/readme/`. Review the selected skill folder separately before installing it. CriticalMind cannot fully inspect an archive containing images.
 
-[Design decisions](docs/DESIGN.md) · [Technical reference](docs/TECHNICAL.md) · [MIT license](LICENSE)
+[Design decisions](docs/DESIGN.md) · [Technical reference](docs/TECHNICAL.md) · [MIT license](LICENSE) · [Russian translation](docs/LICENSE.ru.md)

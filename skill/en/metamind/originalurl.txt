@@ -1,10 +1,10 @@
-MetaMind 1.1.0
+MetaMind 1.2.0
 [project] https://github.com/FFriends/MetaMind
-Base for this release — bfb8b68e30154085c9bbcd4935c4d7a864a78bef (1.0.1)
+Base for this release — 91979b54204aca3a6e7349f8ecbde5d1786f0b14 (1.1.0)
 Packages — skill/ru/metamind and skill/en/metamind. Update both languages together.
 The original Codex adaptation started from ff16e08df84cdce4440319925f432b1a30feb3eb.
-Version 1.1.0 adds standards checks and boundaries between interviews, planning and implementation.
-Both procedures are original to MetaMind. No new imports. The design references below are unchanged.
+Version 1.2.0 targets ChatGPT and Codex, including Windows 10 and 11 desktop use.
+The skill distinguishes chat access from local access. Design references below are unchanged.
 
 1. Humanizer
 [idea] https://github.com/blader/humanizer

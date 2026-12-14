@@ -5,7 +5,7 @@ Identify the [project and profile](project-detection.md). Check the brief, relev
 ## Host context
 
 - **Codex.** Check the applicable guidance from global scope down to the working directory. Each directory contributes at most one file, with `AGENTS.override.md` checked first, then `AGENTS.md`, then configured fallback names. Avoid assuming that nested guidance or a long file was loaded in full. Check which instructions apply to the target files. Use the [AGENTS template](templates/AGENTS.md.template) when requested.
-- **Claude Code.** Follow applicable host and project guidance. Use the [CLAUDE template](templates/CLAUDE.md.template) for project instructions. Keep startup settings separate. For a project supporting both hosts, state shared facts once in normal documentation and link to it from approved client instructions.
+- **ChatGPT.** In chat and the desktop app, check whether the skill and relevant materials are available. Do not assume access to Windows files or Codex standing guidance. Without project write access, provide text to paste and make it clear that nothing was saved.
 
 ## What to update
 

@@ -2,9 +2,9 @@
 
 # Technical reference
 
-## Release 1.1.0 contents
+## Release 1.2.0 contents
 
-Each of `skill/en/metamind` and `skill/ru/metamind` contains 13 files.
+Each of `skill/en/metamind` and `skill/ru/metamind` contains 12 files.
 
 | Package path | Purpose |
 |---|---|
@@ -14,7 +14,7 @@ Each of `skill/en/metamind` and `skill/ru/metamind` contains 13 files.
 | `references/project-detection.md` | Boundaries, exclusions and profiles |
 | `references/docs-procedure.md` | Documentation checks and project memory |
 | `references/editing.md` | Editing guidance and examples |
-| `references/templates/` | Four templates for AGENTS, CLAUDE, ARCHITECTURE and TECHNICAL |
+| `references/templates/` | Three templates for AGENTS, ARCHITECTURE and TECHNICAL |
 | `PROVENANCE.md`, `originalurl.txt`, `LICENSE` | Origin, version, design references and license |
 
 There is no build or runtime of its own. The client needs skill support and access to the selected folder.
@@ -27,8 +27,7 @@ Files in `install/` are for setup only. Keep them outside the active skill.
 - `allow_implicit_invocation: true` permits automatic selection. Verify explicit invocation separately.
 - Files ending in `.md.template` contain Markdown. They are inactive examples. Fill the necessary
   sections with verified project facts before using them.
-- The optional Claude configuration example contains one `SessionStart` entry, a five-second timeout
-  and a fixed ASCII message. It does not configure Codex.
+- Test ChatGPT, ChatGPT for Windows, Codex and Codex on Windows in the available modes. Check local and remote environments separately.
 - Standards checks rely on primary sources available to the client. A status check alone cannot establish compliance.
 - Interviews and planning use the current conversation and client mode. The skill cannot toggle the mode. Search and interview helpers are optional.
 

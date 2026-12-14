@@ -2,9 +2,9 @@
 
 # Installation and rollback
 
-[Review the contents](../SECURITY.md) first. Both variants recognize Russian and English requests.
+[Review the contents](../SECURITY.en.md) first. Both variants recognize Russian and English requests.
 Pick the language of the longer guidance. Both packages use the same name, `metamind`.
-Keep only one selected copy visible to each client.
+Keep one selected copy visible in each environment.
 
 ## Codex on Windows 10 and 11
 
@@ -36,17 +36,13 @@ Expect the name `metamind` and a readable editing guide heading. Check access fr
 Codex session too. On access errors, inspect the scope and inherited permissions on the new
 directory. Keep system policy, global encoding and quarantine permissions unchanged.
 
-## Claude Code
+## ChatGPT and ChatGPT for Windows
 
-1. Copy one personal package to `~/.claude/skills/metamind`.
-2. For standing guidance, compare the [English](../install/claude-md-snippet.md)
-   or [Russian snippet](../install/claude-md-snippet.ru.md) with `~/.claude/CLAUDE.md`.
-   Make a backup before editing.
-3. Only if you want a startup reminder, review the [example](../install/settings-hook.json).
-   Back up `~/.claude/settings.json`. Manually add the single MetaMind entry to the
-   `hooks.SessionStart` array, preserving other entries. Validate the JSON. This setting is optional.
-4. Start a new Claude Code session and try `/metamind`. Use the same synthetic editing
-   example as in Codex.
+Check whether MetaMind is in the workspace’s available skills. If installed, type `@` and select it by name. Test a natural request and an explicit invocation separately. A local Codex folder does not establish availability across chats.
+
+If the skill is missing, check Skills availability and workspace permissions. Use the supported import workflow only when available and approved. Select one reviewed language package. Leave personal instructions, logs and the rest of the repository out of the upload.
+
+If the session cannot see local files, supply only the material needed. To change files on this computer, open the relevant folder in a local Codex session.
 
 ## Personal preferences
 
@@ -70,5 +66,4 @@ Stop to reconcile unexpected changes.
 
 To roll back, restore the verified skill and its previous rules section, preserving subsequent
 edits by others. For a first installation, take only the added files out of discovery.
-If you enabled the Claude reminder, remove just its entry with `statusMessage` equal to `MetaMind`
-after matching the command against your copy. Recheck JSON, discovery and behavior in a fresh session.
+Open a fresh session and check skill discovery and behavior again.

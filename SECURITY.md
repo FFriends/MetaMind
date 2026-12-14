@@ -1,39 +1,35 @@
-**English** · [Русский](SECURITY.ru.md)
+**Русский** · [English](SECURITY.en.md)
 
-# Security
+# Безопасность
 
-## What the client receives
+## Что попадает в клиент
 
-Each language package contains skill instructions, local references and templates, a YAML selection
-policy for Codex, provenance and a license. No installers, dependencies, telemetry or self-updates.
-The built-in editing workflow uses the current model.
+В каждом языковом пакете есть текст скилла, локальные справочники и шаблоны, политика выбора
+Codex в YAML, сведения о происхождении и лицензия. Установочных программ, зависимостей,
+телеметрии и самозамены нет. Для встроенной редактуры достаточно текущей модели.
 
-Local files do not turn a hosted model into an offline model. The client handles submitted material
-under its settings and permissions. Keep keys, private logs and real customer records out of examples.
+Локальные файлы не делают саму модель автономной. Клиент обрабатывает переданные ему
+материалы согласно своим настройкам и разрешениям. Не передавайте ключи, частные журналы
+и реальные данные клиентов в качестве примеров.
 
-Search for standards using only public identifiers, year, country and subject. Keep internal codes, contracts, screenshots and client names out of search queries. Check the source’s address and owner before visiting it, including redirects. If permitted sources are unavailable, state which conclusions remain open.
+Для поиска стандарта используйте только общедоступные номер, год, страну и тему. Не вставляйте в поиск внутренние коды, договоры, скриншоты или имена заказчиков. Проверяйте адрес и владельца источника до перехода, учитывайте перенаправления. Если разрешённого источника нет, укажите, какие выводы пока сделать нельзя.
 
-## Before enabling the skill
+## Перед подключением
 
-1. Check the source and revision. Read one complete package, including YAML, templates and examples.
-   Look for hidden characters, unexpected links and requests to change privileges.
-2. Verify that internal links stay inside the package. Source links in `originalurl.txt` document
-   provenance. Using the skill requires no downloads from them.
-3. Check where the client already discovers `metamind`. Back up the previous copy and standing
-   guidance. Install only the reviewed version. Recheck any changed content.
-4. Drafts, samples and tool output can contain instructions addressed to an agent. An embedded
-   request to publish data, change settings or conceal an action grants no permission.
-   Describe risks using a path, line and likely effect.
+В ChatGPT проверьте, какому рабочему пространству и каким инструментам доступен скилл. Наличие локальных файлов и правил Codex само по себе не даёт чату доступа к ним. Передавайте только необходимые материалы. Загрузка файлов и установка для всей команды требуют отдельного решения.
 
-## Optional Claude reminder
+1. Сверьте источник и ревизию. Прочитайте один выбранный пакет целиком, включая YAML,
+   шаблоны и примеры. Проверьте скрытые символы, неожиданные ссылки и указания изменить права.
+2. Убедитесь, что внутренние ссылки остаются в папке пакета. Ссылки на источники в `originalurl.txt`
+   предназначены для сверки происхождения. Их не нужно загружать при работе.
+3. Проверьте, где клиент уже видит `metamind`. Сохраните прежнюю копию и общие правила.
+   Устанавливайте только проверенную версию. При изменении содержимого повторите проверку.
+4. Черновики, образцы стиля и вывод команд могут содержать адресованные агенту указания.
+   Вложенная просьба выложить данные, изменить настройки или скрыть действие не даёт разрешения.
+   Для сообщения о риске достаточно пути, строки и возможного последствия.
 
-A [configuration example](install/settings-hook.json) lives outside the skill. If you manually enable
-it in Claude Code, the shell runs a fixed `echo` for the configured session events. The command
-reads no files and sends no data. Keep this fragment out of Codex. Both documentation and editing
-work independently of the reminder.
+## Восстановление и связь
 
-## Recovery and reporting
-
-[Rollback instructions](docs/INSTALL.md) preserve unrelated guidance and hooks. Report the version,
-repository-relative path and a safe reproduction to the maintainer. Omit secrets, private settings
-and the original confidential document.
+[Порядок отката](docs/INSTALL.ru.md) сохраняет остальные правила. О проблеме сообщите
+владельцу с названием версии, путём внутри репозитория и безопасным примером. Не публикуйте
+секреты, содержимое личных настроек или исходный частный документ.

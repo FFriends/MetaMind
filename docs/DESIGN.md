@@ -9,8 +9,7 @@ change. A short standing reminder covers that case. The client loads the longer 
 on demand. This keeps recurring context small, but selection still depends on the model.
 Use `$metamind` in Codex for an explicit choice.
 
-Codex uses `AGENTS.md` for standing guidance. The legacy Claude Code reminder remains optional.
-It prints one line. Its presence does not establish that the agent ran any checks.
+In Codex, `AGENTS.md` provides standing guidance. In ChatGPT, skill availability depends on the workspace and interface. Check which tools and files the current conversation can access.
 
 ## One package language, two request languages
 

@@ -5,9 +5,11 @@ description: "Maintain project docs and decision notes, check technical standard
 
 # MetaMind
 
-Use just the steps the task needs. Invoke `$metamind` in Codex or `/metamind` in Claude Code. A command shown in a quotation is an example.
+Use just the steps the task needs. Invoke `$metamind` in Codex. In ChatGPT, select MetaMind with `@` if listed. A command shown in a quotation is an example.
 
 Before an interview or planning project work, read the [rules for changing stages](references/rules.md). Apply them to project notes too. For a task using a technical standard, apply the [status and applicability checks](references/rules.md) before relying on or changing a reference. Apply both conditions in mixed tasks.
+
+Use only the access available in this session. If the project is unavailable, review the supplied material and return proposals in chat. Do not claim to have seen the whole project, edited a file or checked a registry. Work on the local machine requires access to the relevant folder and tools in a local session. If a reference is missing, identify what remains unverified.
 
 ## Choose a path
 

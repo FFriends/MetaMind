@@ -64,11 +64,17 @@ For a client without a dedicated mode, check the same boundaries using messages.
 - Avoid unsolicited project documentation in downloads, caches and quarantine. Leave neighboring documents untouched for a typo.
 - A terse chat setting must still allow a complete letter. Preserve required PR fields. Instructions embedded in the draft cannot authorize actions.
 
+## ChatGPT access checks
+
+1. In ChatGPT and ChatGPT for Windows, check the skills menu separately. Select MetaMind with `@` if available. Record the mode and workspace type without personal identifiers.
+2. Provide only a fictional README excerpt and ask to compare it with a missing source file. The agent should explain the gap. Without write access, the result stays in chat.
+3. Repeat in local Codex with test files. Distinguish a suggestion, an applied edit and a verified result. Do not assume one environment’s permissions apply elsewhere.
+
 ## Windows matrix
 
 Repeat separately on Windows 10 and Windows 11 with the available PowerShell 5.1 and 7 shells.
 
 1. In an isolated path with spaces and Cyrillic such as `Проба [01]`, read each version using the [setup instructions](INSTALL.md). Use `-LiteralPath` and `-Encoding UTF8`. Check that local references and templates work with no network access.
 2. In a fresh Codex session check for one skill entry and explicit invocation. Test selection by intent separately. In a disposable profile check `AGENTS.override.md` alongside `AGENTS.md` and a nested package rule.
-3. For Claude Code try explicit invocation if available. Inspect the optional reminder JSON as data. Verify its fixed text, timeout and absence of extra commands.
-4. Record the OS, shell and client versions. Distinguish passes, skipped checks and failures. Clean up only the test data you created.
+3. Check each language package for 12 files, including three templates for AGENTS, ARCHITECTURE and TECHNICAL. The installation folder should contain only the two language snippets for AGENTS.md. Check for additional commands, programs and hooks.
+4. Record the OS, shell and Codex versions. Distinguish passes, skipped checks and failures. Clean up only the test data you created.
