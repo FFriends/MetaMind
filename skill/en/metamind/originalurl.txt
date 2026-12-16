@@ -1,10 +1,10 @@
-MetaMind 1.2.0
+MetaMind 1.3.0
 [project] https://github.com/FFriends/MetaMind
-Base for this release — 91979b54204aca3a6e7349f8ecbde5d1786f0b14 (1.1.0)
+Base for this release — d8d60c8b7c0bf663f38b2109ee63dabb186801f4 (1.2.0)
 Packages — skill/ru/metamind and skill/en/metamind. Update both languages together.
 The original Codex adaptation started from ff16e08df84cdce4440319925f432b1a30feb3eb.
-Version 1.2.0 targets ChatGPT and Codex, including Windows 10 and 11 desktop use.
-The skill distinguishes chat access from local access. Design references below are unchanged.
+Version 1.3.0 targets ChatGPT and Codex, including Windows 10 and 11 desktop use.
+This release adds consent and scope checks for project design preferences.
 
 1. Humanizer
 [idea] https://github.com/blader/humanizer
@@ -26,6 +26,16 @@ Ideas only. Keep the solution simple and changes focused.
 Local files — references/rules.md in both packages.
 Review scope, preservation of adjacent code and verification of the result.
 Record the first verified comparison separately from the unknown historical revision.
+
+3. Emil Kowalski, Learn Taste
+[idea] https://github.com/emilkowalski/skills
+Revision used — 8660acef2380863cd8a6f40febd208e4f396d0d2
+Source file — skills/learn-taste/SKILL.md
+[idea] https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/learn-taste/SKILL.md
+Idea only. A repeated design correction can lead to a narrowly scoped project rule.
+Original guidance and examples in SKILL.md and references/docs-procedure.md in both packages.
+Compare how consent, scope and conflicts are handled. Preserve project boundaries,
+privacy and the owner's choice of where to keep the record.
 
 Manual updates
 Choose the source and pin the full SHA of the candidate commit. In GitHub Compare,

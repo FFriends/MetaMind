@@ -130,6 +130,8 @@ The link is back. One minute before handover, Earth confirms receipt of today’
 
 MetaMind continues your existing decision log. If there isn’t one, it suggests a local place to keep the note. If the reason is unclear, it asks.
 
+Suppose you keep asking for units beside readings on different station panels. MetaMind can propose a rule for those panels, show an example and tell you where it would go. It saves the rule only when you ask or approve the proposal.
+
 Ask for a commit subject based on the staged changes. For this change, try `Use --out in the export example`. Committing and publishing each require explicit instructions.
 
 </details>

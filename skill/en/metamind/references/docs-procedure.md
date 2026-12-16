@@ -28,4 +28,13 @@ Map the change to the closest source for its intended reader. Check existing REA
 
 Check the [current stage](rules.md) first. During interviews and planning keep decisions in chat, except for a separately requested record that the client mode permits.
 
+For visual preferences, apply the conditions below first. Routine progress notes do not grant permission to retain a preference.
+
 After a significant decision, locate the project’s established record. Continue the appropriate entry with the reason, current state and next unresolved question. Mark a previous decision as superseded when appropriate and retain the history. If there is no record, propose a local destination outside the published project and wait for a choice. Leave client state directories alone. Keep keys, private messages and confidential reports out of the repository.
+
+## Design preferences
+
+1. Use the user's directions in this conversation and agreed rules in the selected project. A repeated correction across distinct screens or components can justify a proposal. Iterations on one mockup, a bug fix, someone else's file edit and silence do not qualify. Leave other chats and services alone.
+2. Find the narrowest shared rule. Show a short proposal with an example, a boundary and the intended location. Preserve how strongly the user expressed it. Give a reason only if the user supplied one. Test the proposal against a nearby case where it would get in the way. For example, “Show quantities at a glance in compact inventory lists, as in the backpack. This choice does not cover store cards.”
+3. Keep the proposal in chat until approved. A direct request to remember a specific choice already covers that scope, even for one instance. Respect the current stage and file rules above. If scope is unclear, an older decision conflicts or private details might be published, clarify just that difference. Skip duplicate entries.
+4. Use the agreed local project record. Team guides, global settings and agent instructions each require a specific request. Omit chat quotes, hidden comments, raw edits and personal data. Read the entry back and report its scope. Reuse it only in the same project under matching conditions. An exception for one screen leaves the broader rule intact.

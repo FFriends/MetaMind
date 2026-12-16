@@ -32,6 +32,12 @@ A new edition can have a future effective date, and a contract can refer to an o
 
 An interview establishes what the user wants. Confirming the answers closes the discussion. Subsequent requests and the client’s capabilities determine when to plan and when to act. This keeps both working files and decision records intact until work starts.
 
+## Scope of a design decision
+
+Approving a button settles the design of that screen. The same correction across screens can prompt a discussion about a shared rule. Before saving it, MetaMind shows an example and a nearby case outside its scope. The user chooses the wording and location. A direct request to save a specific decision in a named place already covers that action.
+
+The entry stays in the agreed project record. Team rules and other projects keep their existing settings. [How to agree on a rule](../skill/en/metamind/references/docs-procedure.md#design-preferences).
+
 ## Owner preferences
 
 - Language for new documents. For example, English agent instructions and Russian team guides.

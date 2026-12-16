@@ -1,6 +1,6 @@
 ---
 name: metamind
-description: "Maintain project docs and decision notes, check technical standards and guide interviews before planning project work. Compare README with code, check GOST, EN or ISO editions, draft commits, PRs, reports, announcements and letters, review or rewrite prose. Сверь документацию, проверь актуальность ГОСТ, расспроси перед планом, разбей работу на этапы, вычитай текст. Skip quoted commands, everyday questions, Git help and isolated typos."
+description: "Maintain project docs, record project design preferences, check technical standards and guide interviews before planning work. Compare README with code, check GOST, EN or ISO editions, draft commits, PRs, reports, announcements and letters, review or rewrite prose. Сверь документацию, запомни правило дизайна проекта, проверь актуальность ГОСТ, расспроси перед планом, разбей работу на этапы, вычитай текст. Skip quoted commands, everyday questions, Git help and isolated typos."
 ---
 
 # MetaMind
@@ -14,6 +14,7 @@ Use only the access available in this session. If the project is unavailable, re
 ## Choose a path
 
 - **A project changed materially.** After a contract, dependency, build step, layout or significant decision changes, [identify the project](references/project-detection.md) and [check the affected documents](references/docs-procedure.md). Follow the same procedure for project memory. Opening a folder, renaming a local variable or fixing a typo does not warrant a documentation sweep.
+- **The user asks to remember a design choice or repeats a correction across components.** Read [how to agree on a project rule](references/docs-procedure.md#design-preferences) before recording it. Approval of a mockup applies to that mockup.
 - **A reader needs a text.** For a README, commit message, PR, letter, report, announcement or draft, use the [editing guide](references/editing.md). Apply it to new writing too. For documentation establish the facts before editing for the reader.
 - **A rule needs interpretation.** Consult the [rationale](references/rules.md) for conflicting guidance, access boundaries or standing preferences. Check what the current client actually supports.
 

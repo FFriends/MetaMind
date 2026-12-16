@@ -2,7 +2,7 @@
 
 # Технический справочник
 
-## Состав выпуска 1.2.0
+## Состав выпуска 1.3.0
 
 В каждом из каталогов `skill/ru/metamind` и `skill/en/metamind` содержится 12 файлов.
 
@@ -12,7 +12,7 @@
 | `agents/openai.yaml` | Разрешение выбора по смыслу в Codex |
 | `references/rules.md` | Проверка стандартов, этапы работы, полномочия и обоснования |
 | `references/project-detection.md` | Границы, исключения и профили |
-| `references/docs-procedure.md` | Сверка документов и ведение памяти |
+| `references/docs-procedure.md` | Сверка документов, память проекта и согласование предпочтений по дизайну |
 | `references/editing.md` | Редактура и примеры |
 | `references/templates/` | Три шаблона для AGENTS, ARCHITECTURE и TECHNICAL |
 | `PROVENANCE.md`, `originalurl.txt`, `LICENSE` | Происхождение, версия, источники идей и условия распространения |
