@@ -1,10 +1,10 @@
-MetaMind 1.3.0
+MetaMind 1.4.0
 [project] https://github.com/FFriends/MetaMind
-Base for this release — d8d60c8b7c0bf663f38b2109ee63dabb186801f4 (1.2.0)
+Base for this release — dbe08435cdc759aa8dac2fd265533e38b7ca96a4 (1.3.0)
 Packages — skill/ru/metamind and skill/en/metamind. Update both languages together.
 The original Codex adaptation started from ff16e08df84cdce4440319925f432b1a30feb3eb.
-Version 1.3.0 targets ChatGPT and Codex, including Windows 10 and 11 desktop use.
-This release adds consent and scope checks for project design preferences.
+Version 1.4.0 targets ChatGPT and Codex, including Windows 10 and 11 desktop use.
+This release adds suggestions for improving speed and quality with any tool.
 
 1. Humanizer
 [idea] https://github.com/blader/humanizer

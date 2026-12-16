@@ -2,7 +2,7 @@
 
 # Technical reference
 
-## Release 1.3.0 contents
+## Release 1.4.0 contents
 
 Each of `skill/en/metamind` and `skill/ru/metamind` contains 12 files.
 
@@ -10,7 +10,7 @@ Each of `skill/en/metamind` and `skill/ru/metamind` contains 12 files.
 |---|---|
 | `SKILL.md` | Name and description in YAML, workflow selection |
 | `agents/openai.yaml` | Implicit selection policy for Codex |
-| `references/rules.md` | Standards checks, workflow stages, authority and rationale |
+| `references/rules.md` | Improvement suggestions, standards checks, workflow stages and authority |
 | `references/project-detection.md` | Boundaries, exclusions and profiles |
 | `references/docs-procedure.md` | Documentation checks, project memory and consent for design preferences |
 | `references/editing.md` | Editing guidance and examples |

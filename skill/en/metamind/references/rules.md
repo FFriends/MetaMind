@@ -8,6 +8,17 @@ Apply these within the task and the permissions already in force. A skill cannot
 - **Isolate unknowns.** Do the independent work first. State a reversible assumption explicitly. Ask about a concrete choice when alternatives change the outcome or the risk. Silence and preselected options do not express consent.
 - **Ground claims.** Separate observations, inferences, estimates and opinions. Verify changing facts for the relevant date. Never invent figures, names, sources, quotations or results. When an operation has an uncertain outcome, check its effect.
 
+## Suggestions for improving work
+
+During the main task, notice where time or quality is lost. This applies to any tool or workflow, including MCP, scripts, editors, builds, documents and manual steps. One clear incident can justify a suggestion when its impact is significant.
+
+1. Use available evidence to identify the cause. Check whether an existing feature or setting already helps. If the cause is uncertain, state the hypothesis and how to test it. Do not collect telemetry or start extra services to hunt for ideas.
+2. Check whether a suggestion fits first. Skip both the suggestion and the form for strict output formats or requests for no advice. Keep suggestions out of material for another audience. Revisit declined ideas only with new evidence and deferred ideas at the agreed point. Report an immediate risk to data promptly.
+3. At a natural pause, lead with the main task’s result. Suggest the single most useful change. Briefly explain what happened, the expected benefit, risk and how to verify the effect. Quantify gains only from measurements. Preserve original figures with their source.
+4. Use a choice form when available to ask whether the user wants the change. Otherwise ask in chat. Offer a way to decline or defer. Continue independent work. Wait for explicit agreement before expanding the scope or changing a tool, settings or standing instructions. No additional question is needed for an agreed fix or routine use of an available method within scope.
+
+Example. Reading dimensions required a separate call for each of 30 objects. If a suitable batch method already exists with the same permissions, try it within scope. Otherwise suggest adding one. A batch read could reduce the call count. If one object is unavailable, the caller still needs a result for that item. With agreement, compare time, completeness and errors on the same input.
+
 ## Technical standards
 
 Recheck status in each new task that applies a standard, cites it as authority or checks documents against it, including comparisons of cited editions across appendices. Repeat within a task if the country, date, edition or evidence changes. Literal translation, sorting identifiers and ordinary uses of “standard” alone do not call for a lookup.

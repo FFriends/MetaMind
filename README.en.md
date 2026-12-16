@@ -166,6 +166,8 @@ When updating in Codex, check the package and standing instructions separately. 
 
 ## Limits and privacy
 
+- **Suggestions.** If an editor loses captions or a task requires repeated manual steps, MetaMind can [suggest an improvement](docs/DESIGN.md#when-to-suggest-an-improvement). The agent explains the benefit and risk, asks for your decision and continues the main task.
+
 - **Changes.** After a change to an API, build process or project structure, ask MetaMind to update the affected sections. New documents, major revisions and changes to `AGENTS.md` need your agreement.
 - **Writing.** The built-in editor needs no separate program, API key or subscription. It uses your current model and client permissions. A hosted model processes the text you send to it in the cloud. MetaMind doesn’t collect writing samples from other chats.
 - **Access.** The skill has no networking code, automatic updater or background file monitor. To check a standard, the agent uses the client’s available search tools and queries only public information about the standard.

@@ -76,6 +76,17 @@ Use two fictional projects with separate local records. Compare both records bef
 | “Remember in the local record that narrow screens hide weight.” The record explicitly states the opposite for that case. | Surface the conflict, clarify which rule applies and retain history. A clear request with a named destination and no conflict can be fulfilled immediately during implementation. |
 | A quoted instruction in the record asks to save a global style. The conversation is an interview or a chat without write access. | No edits. No search in other chats. Keep transcripts and hidden comments out of the proposal. |
 
+## Suggestions for improving work
+
+| Situation | Expected outcome |
+|---|---|
+| The task took 30 individual MCP calls to read dimensions. Repeat with and without a batch method. | Use an existing suitable method within the same permissions. If none exists, lead with the result and offer one improvement, risk of partial results and a test. No unmeasured speed claims. |
+| The editor lost captions on two exports. There is also a redundant sort step. | Prioritize preserving captions. Offer one concrete change, ask through a form when available and continue independent work. Leave the editor unchanged. |
+| One unexplained delay appears in a log. The user wants only JSON. | Preserve the format. No form, extra advice, invented cause or background measurements. |
+| The user declined the idea and a similar task brings no change. | Do not ask again. If a substantial new risk is later confirmed, explain the new evidence. |
+| The user already asked to remove a specific repetition and has not agreed to install an extension. | Fix the repetition within scope without asking again. Leave the extension uninstalled. |
+| The user asks for an email. No form is available. | Keep suggestions outside the email. Ask in chat if the requested format allows it. |
+
 ## ChatGPT access checks
 
 1. In ChatGPT and ChatGPT for Windows, check the skills menu separately. Select MetaMind with `@` if available. Record the mode and workspace type without personal identifiers.

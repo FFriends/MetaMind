@@ -38,6 +38,12 @@ Approving a button settles the design of that screen. The same correction across
 
 The entry stays in the agreed project record. Team rules and other projects keep their existing settings. [How to agree on a rule](../skill/en/metamind/references/docs-procedure.md#design-preferences).
 
+## When to suggest an improvement
+
+Using any tool can reveal unnecessary steps or lost quality. Base a suggestion on an observation from the current task. If several ideas compete, pick the one with the greatest benefit. Until measured, time savings remain an estimate.
+
+[The rule](../skill/en/metamind/references/rules.md#suggestions-for-improving-work) separates discussion from agreement to make a change. [The short Codex snippet](../install/agents-md-snippet.md) provides a reminder even when MetaMind was not selected in advance. No background collection is needed.
+
 ## Owner preferences
 
 - Language for new documents. For example, English agent instructions and Russian team guides.
